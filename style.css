@@ -1,0 +1,71 @@
+@font-face{font-family:"Schibsted Grotesk";src:url(assets/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--petrol:#0d3d47;--deep:#092c34;--ink:#14292e;--mute:#4f666c;--mist:#e6eff0;--line:#c5d5d7;--sun:#f5b93a;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--white)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;color:var(--ink);padding:8px 14px;z-index:2}
+
+.hero{background:var(--petrol);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px}
+.bar strong{font-weight:700}
+.bar nav{display:flex;gap:26px}
+.bar nav a{text-decoration:none;padding:6px 0}.bar nav a:hover{text-decoration:underline}
+.hero h1{font-size:clamp(2.6rem,7.4vw,5.6rem);font-weight:800;letter-spacing:-.035em;line-height:1;max-width:13ch;padding-top:clamp(56px,9vw,112px)}
+.hero .lead{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.5;max-width:56ch;margin-top:28px;color:#dbe8ea}
+.actions{display:flex;flex-wrap:wrap;gap:14px;padding:34px 0 clamp(64px,9vw,112px)}
+.btn{display:inline-block;padding:13px 22px;border-radius:4px;font-weight:700;text-decoration:none;background:var(--sun);color:var(--deep)}
+.btn:hover{background:#ffca58}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #7fa3aa}.btn.line:hover{box-shadow:inset 0 0 0 2px #fff}
+
+section{padding-block:clamp(64px,9vw,112px)}
+h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800}
+.intro{margin-top:14px;max-width:60ch;color:var(--mute)}
+.project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 56px;align-items:center;margin-top:clamp(48px,7vw,88px)}
+.project h3{font-size:1.9rem;font-weight:800}
+.project .text p{margin-top:14px;max-width:52ch}
+.project .text a{display:inline-block;margin-top:16px;font-weight:700}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.project.solo{grid-template-columns:1fr}
+
+/* Stage track: how far each project has come */
+.track{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px}
+.track li{position:relative;padding-top:26px;font-size:.95rem;color:var(--mute)}
+.track li::before{content:"";position:absolute;top:7px;left:0;right:0;height:4px;background:var(--line)}
+.track li::after{content:"";position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--line)}
+.track .done{color:var(--ink)}
+.track .done::before{background:linear-gradient(var(--petrol),var(--petrol))}
+.track .done::after{background:var(--petrol);border-color:var(--petrol)}
+.track .now{color:var(--ink);font-weight:700}
+.track .now::after{background:var(--sun);border-color:var(--petrol)}
+
+.work{background:var(--mist)}
+.job{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.jobs{margin-top:40px}
+.job h3{font-size:1.3rem;font-weight:700}
+.job .when,.job .org{color:var(--mute)}
+.job ul{margin-top:10px;max-width:64ch}
+.job li{padding-left:18px;position:relative;margin-top:4px}
+.job li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--petrol)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.two dl{margin-top:28px}
+.two dt{font-weight:700;margin-top:20px}
+.two dd{color:var(--mute)}
+
+.contact{background:var(--petrol);color:#fff}
+.contact p{margin-top:16px;max-width:52ch;color:#dbe8ea}
+.contact .actions{padding-bottom:0}
+@media (max-width:760px){
+ .project,.two,.job{grid-template-columns:minmax(0,1fr)}
+ .project .shot{order:-1}
+ .bar nav{gap:18px}.bar .hide{display:none}
+ .track li{font-size:.84rem;padding-right:8px;line-height:1.35}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar nav,.actions,.shot{display:none}.hero,.contact,.work{background:none;color:#000}.hero .lead,.contact p{color:#000}section{padding-block:20px}.hero h1{font-size:28pt;padding-top:0}.job{break-inside:avoid}}
